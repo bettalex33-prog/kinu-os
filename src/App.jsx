@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import VisualsPanel from './VisualsPanel'
 
 const THEMES = {
   'Coral Sunset': { primary: '#ff6b35', secondary: '#f7931e', accent: '#ff006e' },
@@ -423,13 +424,16 @@ const [xpHistory, setXpHistory] = useState(() => {
         
         {/* VISUALIZER */}
         {tab === 'visualizer' && (
-          <div style={{ borderRadius: '12px', overflow: 'hidden', height: '600px', border: '1px solid #222' }}>
+          <>
+          <VisualsPanel onLaunch={() => addXp(15)} />
+          <div style={{ borderRadius: '12px', overflow: 'hidden', height: '600px', border: '1px solid #222', marginTop: '16px' }}>
             <iframe
               src={window.location.protocol === 'file:' ? './visualizer.html' : '/visualizer.html'}
               style={{ width: '100%', height: '100%', border: 'none' }}
               title="CYMATICS Visualizer"
             />
           </div>
+          </>
         )}
 
         {/* BRAIN ROOM */}

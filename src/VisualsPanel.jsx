@@ -6,7 +6,7 @@ const MOODS = [
   { id: 'party',  label: 'Party',  icon: 'visuals/KINU-Party.png',  color: '#ffb547', hint: 'fast, beat-driven' },
 ]
 
-export default function VisualsPanel() {
+export default function VisualsPanel({ onLaunch }) {
   const api = window.kinu?.visuals
   const [status, setStatus] = useState({ running: false, mood: null })
   const [busy, setBusy] = useState(null)
@@ -24,6 +24,7 @@ export default function VisualsPanel() {
     setBusy(mood); setError(null)
     const res = await api.launch(mood)
     if (!res.ok) setError(res.error)
+    else onLaunch?.(mood)
     setTimeout(async () => { await refresh(); setBusy(null) }, 1200)
   }
 
@@ -73,7 +74,7 @@ export default function VisualsPanel() {
 
 const s = {
   panel:  { background: '#111', border: '1px solid #1e1e1e', borderRadius: 16, padding: 20,
-            color: '#eee', fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif', maxWidth: 560 },
+            color: '#eee', fontFamily: 'inherit' },
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   title:  { fontSize: 18, fontWeight: 600, letterSpacing: 0.3 },
   status: { fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 },
