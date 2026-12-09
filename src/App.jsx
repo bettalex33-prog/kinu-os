@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import VisualsPanel from './VisualsPanel'
+import { handleVisualsCommand } from './visualsCommands'
 
 const THEMES = {
   'Coral Sunset': { primary: '#ff6b35', secondary: '#f7931e', accent: '#ff006e' },
@@ -90,6 +91,16 @@ const [xpHistory, setXpHistory] = useState(() => {
     const userMsg = chatInput.trim()
     setChatInput('')
     setMessages(prev => [...prev, { role: 'user', text: userMsg }])
+
+    // "party mode", "stop the visuals"... handled right here, no server needed
+    const visualsReply = await handleVisualsCommand(userMsg)
+    if (visualsReply) {
+      setMessages(prev => [...prev, { role: 'ai', text: visualsReply }])
+      addXp(10)
+      completeMission(1)
+      return
+    }
+
     setLoading(true)
     addXp(10)
     completeMission(1)
